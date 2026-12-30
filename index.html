@@ -433,7 +433,7 @@ document.addEventListener('DOMContentLoaded',function(){
     <header class="topbar">
       <div class="tb-text">
         <h1>農業業界科專：我們的機會在哪裡</h1>
-        <p class="sub">農業部的研發補助補什麼、我們對不對得上、什麼時候送｜（v0.3_2026-12-30 claude draft）</p>
+        <p class="sub">農業部的研發補助補什麼、我們對不對得上、什麼時候送｜（v0.4_2026-12-30 claude draft）</p>
       </div>
       <div class="chips">
         <span class="chip">更新 2026-12-30</span>
@@ -482,7 +482,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <table><thead><tr><th>要決定什麼</th><th>為什麼要先決定</th></tr></thead><tbody>
 <tr><td>要不要以農業業界科專為主要目標</td><td>同一個題目不能再拿其他政府補助</td></tr>
 <tr><td>每年願意自籌多少</td><td>決定能申請多大的補助</td></tr>
-<tr><td>兩個例子（葫蘆巴小案、人參蟲草大案）要不要做、先做哪一個</td><td>兩案的錢和時程差很多，見「可申請的例子」</td></tr>
+<tr><td>三個例子要不要做、大案選人參蟲草還是基質技術平臺</td><td>三案的錢、時程和風險差很多，見「可申請的例子」</td></tr>
 <tr><td>題目和負責人是誰</td><td>題目決定要先補哪些數據</td></tr>
 <tr><td>成果以後要不要在中國使用</td><td>要經農業部核准，並符合兩岸法規</td></tr>
 </tbody></table>
@@ -581,28 +581,31 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <section class="page" id="examples" data-nav="可申請的例子" data-icon="✦">
 <h2 class="page-title">可申請的例子</h2>
-<p class="lead">葫蘆巴走小案、人參蟲草走大案。因為大案要求「已完成初步可行性分析且已有明確驗證模式」<a class="cite" href="#src-1">1</a>，人參蟲草有細胞實驗數據可以撐，葫蘆巴目前只有成分數據。<span class="b infer">推論</span></p>
+<p class="lead">三個例子：葫蘆巴走小案，大案則有兩種寫法二選一——人參蟲草單一題目，或基質培養技術平臺。大案要求「已完成初步可行性分析且已有明確驗證模式」<a class="cite" href="#src-1">1</a>，所以葫蘆巴目前只適合小案。<span class="b infer">推論</span></p>
 
 <figure>
-<svg class="dg" viewBox="0 0 760 240" role="img" aria-label="兩個例子：葫蘆巴先期研究30萬，人參蟲草研究開發1500萬，小案結案後可推薦轉大案">
+<svg class="dg" viewBox="0 0 760 320" role="img" aria-label="三個例子：葫蘆巴先期研究30萬為小案；大案二選一，人參蟲草或基質培養技術平臺，各補助1500萬">
 <defs><marker id="ahE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow" d="M0,0L10,5L0,10z"/></marker></defs>
-<rect class="f-gold" x="10" y="50" width="300" height="175" rx="12"/>
-<text x="160" y="86" text-anchor="middle" class="t-b">例一　葫蘆巴蟲草</text>
-<text x="160" y="120" text-anchor="middle">小案：先期研究</text>
-<text x="160" y="150" text-anchor="middle">補助 30 萬／總經費 60 萬</text>
-<text x="160" y="180" text-anchor="middle">3 至 6 個月</text>
-<text x="160" y="210" text-anchor="middle" class="t-mute">做基質配方的小規模試驗</text>
-<line class="edge" x1="310" y1="137" x2="432" y2="137" marker-end="url(#ahE)"/>
-<text x="371" y="112" text-anchor="middle" class="t-mute">8 月底前</text>
-<text x="371" y="170" text-anchor="middle" class="t-mute">結案可推薦</text>
-<rect class="f-green" x="435" y="50" width="315" height="175" rx="12"/>
-<text x="592" y="86" text-anchor="middle" class="t-b">例二　人參蟲草</text>
-<text x="592" y="120" text-anchor="middle">大案：研究開發</text>
-<text x="592" y="150" text-anchor="middle">補助 1,500 萬／總經費 3,000 萬</text>
-<text x="592" y="180" text-anchor="middle">3 年</text>
-<text x="592" y="210" text-anchor="middle" class="t-mute">製程放大到產品上市</text>
+<text x="135" y="28" text-anchor="middle" class="t-mute">小案</text>
+<rect class="f-gold" x="10" y="95" width="250" height="150" rx="12"/>
+<text x="135" y="130" text-anchor="middle" class="t-b">例一　葫蘆巴蟲草</text>
+<text x="135" y="162" text-anchor="middle">先期研究</text>
+<text x="135" y="192" text-anchor="middle">補助 30 萬</text>
+<text x="135" y="222" text-anchor="middle" class="t-mute">總經費 60 萬／3 至 6 個月</text>
+<line class="edge" x1="260" y1="150" x2="372" y2="95" marker-end="url(#ahE)"/>
+<line class="edge" x1="260" y1="190" x2="372" y2="245" marker-end="url(#ahE)"/>
+<text x="316" y="178" text-anchor="middle" class="t-mute">8 月底前結案可推薦</text>
+<text x="565" y="28" text-anchor="middle" class="t-mute">大案（二選一）</text>
+<rect class="f-green" x="375" y="40" width="375" height="115" rx="12"/>
+<text x="562" y="75" text-anchor="middle" class="t-b">例二　人參蟲草</text>
+<text x="562" y="107" text-anchor="middle">補助 1,500 萬／總經費 3,000 萬</text>
+<text x="562" y="135" text-anchor="middle" class="t-mute">單一題目做到產品上市</text>
+<rect class="s-green" x="375" y="190" width="375" height="115" rx="12"/>
+<text x="562" y="225" text-anchor="middle" class="t-b">例三　基質培養技術平臺</text>
+<text x="562" y="257" text-anchor="middle" class="t-b">補助 1,500 萬／總經費 3,000 萬</text>
+<text x="562" y="285" text-anchor="middle" class="t-b">銀杏、人參、葫蘆巴三條線</text>
 </svg>
-<figcaption>圖．兩個例子與它們的關係（金額依手冊上限試算，工作內容為建議，均未核定）<a class="cite" href="#src-1">1</a></figcaption>
+<figcaption>圖．三個例子與它們的關係（深色框為建議優先；金額依手冊上限試算，工作內容為建議，均未核定）<a class="cite" href="#src-1">1</a></figcaption>
 </figure>
 
 <h2><span class="num">1</span>例一：葫蘆巴蟲草走小案</h2>
@@ -649,7 +652,44 @@ document.addEventListener('DOMContentLoaded',function(){
 </ol>
 <div class="alert critical"><b>這個例子最大的風險</b><p>委外費用不能超過總經費 40%，三年 3,000 萬裡最多只能編 1,200 萬。如果要委託醫學中心做人體試驗，這個額度可能不夠，人體試驗要怎麼切、放在哪一年，要先和博士談。<span class="b infer">推論</span></p></div>
 
-<h2><span class="num">5</span>公司現成的東西，能用在哪裡</h2>
+<h2><span class="num">5</span>例三：基質培養技術平臺</h2>
+<div class="alert info"><b>一句話跟老闆說</b><p>「不要只做一種基質，而是把我們『換基質培養蟲草』的本事做成一套技術平臺——銀杏、人參、葫蘆巴三條線，用同一套製程和規格方法。這正好是公告裡寫的『建立農產素材高值化技術平臺』。三年 3,000 萬，政府補一半 1,500 萬。」</p></div>
+<div class="alert ok"><b>為什麼建議這一個</b><p>公告第四項的徵求重點原文就是「建立農產素材高值化技術平臺（如萃取、純化、<b>發酵</b>或轉化等），進一步開發機能性化粧品原料或<b>保健食品原型</b>」<a class="cite" href="#src-2">2</a>。用它的語彙寫，技術審「主題與目標」（佔 20%）比較站得住。評估時的輔助判斷工具也把這個主軸排在第一（機率 0.96）。<span class="b infer">推論</span></p></div>
+<table>
+<thead><tr><th>科目</th><th class="num">三年合計</th><th class="num">占比</th><th>內容</th></tr></thead>
+<tbody>
+<tr><td>研發人員人事費</td><td class="num">1,180 萬</td><td class="num">39.3%</td><td>須低於總經費 40%<a class="cite" href="#src-1">1</a></td></tr>
+<tr><td>消耗性器材及原材料費</td><td class="num">850 萬</td><td class="num">28.3%</td><td>三條基質線的原料與菌種</td></tr>
+<tr><td>技術引進及委託研究費</td><td class="num">800 萬</td><td class="num">26.7%</td><td>比例二低，功效驗證較精簡</td></tr>
+<tr><td>設備使用費及維護費</td><td class="num">130 萬</td><td class="num">4.3%</td><td>不含購置設備</td></tr>
+<tr><td>國內差旅費</td><td class="num">40 萬</td><td class="num">1.3%</td><td>依計畫合理編列</td></tr>
+<tr><td><b>合計</b></td><td class="num"><b>3,000 萬</b></td><td class="num"><b>100%</b></td><td><b>政府補助 1,500 萬，公司自籌 1,500 萬</b></td></tr>
+</tbody>
+</table>
+<p class="t-mute">金額為依手冊上限所做的試算，不是報價。<span class="b infer">推論</span></p>
+<h2><span class="num">6</span>例三的三年怎麼走</h2>
+<ol class="timeline">
+<li><span class="d">第 1 年</span>三種基質的培養條件標準化，建立菌種庫與製程參數</li>
+<li><span class="d">第 2 年</span>活性成分規格化（HEA、蟲草素、腺苷的定量與批間穩定）、萃取與純化</li>
+<li style="--c:var(--rose)"><span class="d">第 3 年</span>保健食品原型與功效實證，驗證整套平臺可重複套用到新基質</li>
+</ol>
+<div class="alert warn"><b>這個例子的風險</b><p>三條線同時做，人力和經費會分散，可能被質疑每一條都不夠深。要在計畫書裡寫清楚三條線共用哪些製程與方法，而不是三個獨立小計畫併在一起。<span class="b infer">推論</span></p></div>
+
+<h2><span class="num">7</span>兩個大案怎麼選</h2>
+<table class="sortable">
+<thead><tr><th>比較項目</th><th>例二　人參蟲草</th><th>例三　基質培養技術平臺</th></tr></thead>
+<tbody>
+<tr><td>和公告用語的貼合度</td><td class="worse">要自己轉換說法</td><td class="better">直接用公告的「技術平臺」語彙</td></tr>
+<tr><td>可行性佐證</td><td class="better">已有心肌細胞實驗數據</td><td class="same">各基質的成分數據，深度不一</td></tr>
+<tr><td>和已上市產品的區隔</td><td class="worse">較易被看成既有產品的延伸</td><td class="better">平臺是新的，區隔清楚</td></tr>
+<tr><td>葫蘆巴能不能納入</td><td class="worse">不能</td><td class="better">能，三條線之一</td></tr>
+<tr><td>執行難度</td><td class="better">聚焦單一題目</td><td class="worse">三條線並行，人力吃緊</td></tr>
+<tr><td>委外壓力</td><td class="worse">人體試驗費用高，1,200 萬上限可能不夠</td><td class="better">功效驗證較精簡，壓力小</td></tr>
+</tbody>
+</table>
+<div class="alert warn"><b>我的建議</b><p>以<b>例三</b>為主、把例二的人參蟲草當成平臺底下最成熟的那一條線。這樣既用上已有的細胞數據，又避開「已上市產品不得申請」的問題，葫蘆巴也放得進去。最後仍請博士和副總決定。<span class="b infer">推論</span></p></div>
+
+<h2><span class="num">8</span>公司現成的東西，能用在哪裡</h2>
 <p>手冊寫明「已開發或生產之技術或產品不予受理」<a class="cite" href="#src-1">1</a>，所以現成的成果<b>不能當成計畫內容</b>，但可以當作我們做得到的證明（技術審「申請人」與「執行業者」的分數）。</p>
 <table>
 <thead><tr><th>現成的</th><th>能當什麼</th><th>不能當什麼</th></tr></thead>
