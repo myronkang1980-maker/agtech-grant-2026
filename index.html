@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-template" content="v1">
+<title>農業業界科專：我們的機會在哪裡</title>
+<!-- RT:CORE v1 START — 這一段（CSS＋JS）不得修改，hook 會比對 -->
+<style>
+:root{
+  --bg:#fbf8f3; --card:#ffffff; --ink:#2a2622; --mute:#6b625a; --line:#ebe3d8; --zebra:#fcfaf6;
+  --gold:#c98a12; --gold-soft:#fdf1d8;
+  --orange:#d9701f; --orange-soft:#fde9d9;
+  --green:#2f8a5d; --green-soft:#e3f4ea;
+  --rose:#c8445b; --rose-soft:#fbe6ea;
+  --violet:#7354bf; --violet-soft:#eee8fa;
+  --teal:#23839b; --teal-soft:#e0f2f6;
+  --sky:#3f72c9; --sky-soft:#e5eefc;
+  --gray:#857b72; --gray-soft:#f1eeea;
+  --up:#d62f2f; --up-soft:#fde3e3; --down:#178a4c; --down-soft:#dcf3e5;
+  --mark:#ffe58a;
+  --shadow:0 2px 10px rgba(60,40,10,.07);
+  --radius:14px; --side-w:264px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1916; --card:#25221e; --ink:#f1ebe3; --mute:#b5aba0; --line:#3a352f; --zebra:#29261f;
+    --gold:#e8b04a; --gold-soft:#3d301a; --orange:#f0985a; --orange-soft:#3d2a1b;
+    --green:#5cc08e; --green-soft:#1d3428; --rose:#ea7a8d; --rose-soft:#3c2228;
+    --violet:#a98fe6; --violet-soft:#2d2640; --teal:#55b8cf; --teal-soft:#1a3238;
+    --sky:#7ea8ee; --sky-soft:#1f2b40; --gray:#a59b91; --gray-soft:#2f2b27;
+    --up:#ff7a7a; --up-soft:#47201f; --down:#5ccf8d; --down-soft:#173524;
+    --mark:#7a6420; --shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b1916; --card:#25221e; --ink:#f1ebe3; --mute:#b5aba0; --line:#3a352f; --zebra:#29261f;
+  --gold:#e8b04a; --gold-soft:#3d301a; --orange:#f0985a; --orange-soft:#3d2a1b;
+  --green:#5cc08e; --green-soft:#1d3428; --rose:#ea7a8d; --rose-soft:#3c2228;
+  --violet:#a98fe6; --violet-soft:#2d2640; --teal:#55b8cf; --teal-soft:#1a3238;
+  --sky:#7ea8ee; --sky-soft:#1f2b40; --gray:#a59b91; --gray-soft:#2f2b27;
+  --up:#ff7a7a; --up-soft:#47201f; --down:#5ccf8d; --down-soft:#173524;
+    --mark:#7a6420; --shadow:none; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;font-size:16px;-webkit-text-size-adjust:100%}
+a{color:var(--sky)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+mark.hl{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+
+/* ── Layout ── */
+.app{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card);border-right:1px solid var(--line);padding:18px 12px 32px;z-index:20}
+.sidebar .brand{padding:4px 10px 14px;font-size:15px;line-height:1.45;border-bottom:1px solid var(--line);margin-bottom:12px}
+.sidebar .brand::before{content:"";display:block;width:36px;height:5px;border-radius:9px;background:linear-gradient(90deg,#f6c453,#e98a4a,#c9577a);margin-bottom:10px}
+.side-search input{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:14px}
+.search-results{margin:8px 0 4px;font-size:13.5px}
+.search-results:empty{display:none}
+.search-results .none{color:var(--mute);padding:4px 10px}
+.nav{margin-top:10px}
+.nav a,.search-results a{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.4;border-left:3px solid transparent}
+.nav a:hover,.search-results a:hover{background:var(--gray-soft)}
+.nav a[aria-current="page"]{background:var(--gold-soft);border-left-color:var(--gold);font-weight:700}
+.nav .ic{width:20px;text-align:center;flex:none}
+.nav .tx{flex:1}
+.nb{flex:none;font-size:11.5px;font-weight:700;background:var(--gray-soft);color:var(--mute);border-radius:999px;padding:0 7px;line-height:1.6}
+.nav a[aria-current="page"] .nb{background:var(--gold);color:#fff}
+.nav-group{margin:8px 0 2px}
+.nav-group summary{cursor:pointer;list-style:none;font-size:12px;letter-spacing:.08em;color:var(--mute);font-weight:700;padding:6px 10px}
+.nav-group summary::before{content:"▾ "}
+.nav-group:not([open]) summary::before{content:"▸ "}
+.nav-group a{padding-left:20px}
+main{min-width:0}
+.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:12px 32px;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.topbar::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#f6c453,#e98a4a,#c9577a)}
+.topbar .tb-text{flex:1;min-width:200px}
+.topbar h1{margin:0;font-size:clamp(19px,2.4vw,24px);line-height:1.35}
+.topbar .sub{margin:2px 0 0;color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:2px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.actions{display:flex;gap:6px}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:17px;line-height:1;display:inline-grid;place-items:center}
+.icon-btn:hover{background:var(--gold-soft)}
+.menu-btn{display:none}
+.content{max-width:1080px;margin:0 auto;padding:28px 32px 96px}
+html.js section.page{display:none}
+html.js section.page.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+.scrim{display:none}
+.to-top{position:fixed;right:20px;bottom:20px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);cursor:pointer;font-size:18px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:15}
+.to-top.show{opacity:1;pointer-events:auto}
+
+/* ── Typography ── */
+.page-title{margin:0 0 4px;font-size:clamp(22px,3vw,28px);line-height:1.35}
+.lead{margin:0 0 22px;font-size:16.5px;color:var(--mute);max-width:820px}
+h2{font-size:21px;margin:40px 0 12px;display:flex;align-items:center;gap:10px;line-height:1.4}
+h2 .num{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;font-size:14px;flex:none}
+h3{margin:0 0 6px;font-size:18px;line-height:1.45}
+p{margin:6px 0}
+ul,ol{margin:6px 0;padding-left:22px} li{margin:3px 0}
+.muted,.small{color:var(--mute);font-size:13.5px}
+.prose{max-width:820px}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.92em;background:var(--gray-soft);padding:1px 5px;border-radius:5px}
+pre{background:var(--gray-soft);padding:14px 16px;border-radius:12px;overflow-x:auto;font-size:13.5px;line-height:1.6;position:relative}
+pre code{background:none;padding:0}
+.hi{background:linear-gradient(transparent 55%,var(--gold-soft) 55%);font-weight:700}
+
+/* ── Cards & grids ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:14px 0}
+.grid.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.card > h3:first-child{margin-top:0}
+.key{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow)}
+.key::before{content:"★ 關鍵結論";display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold);margin-bottom:4px}
+.key.risk{border-left-color:var(--rose)} .key.risk::before{content:"✕ 關鍵風險";color:var(--rose)}
+.key.good{border-left-color:var(--green)} .key.good::before{content:"✓ 關鍵優勢";color:var(--green)}
+.key h3{font-size:18.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px}
+.kpi .v{font-size:30px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--ink)}
+.kpi .v small{font-size:15px;font-weight:600;color:var(--mute);margin-left:2px}
+.kpi .l{font-weight:700;font-size:14px}
+.kpi .n{font-size:12.5px;color:var(--mute)}
+.kpi.good .v{color:var(--green)} .kpi.warn .v{color:var(--orange)} .kpi.risk .v{color:var(--rose)} .kpi.gold .v{color:var(--gold)}
+
+/* ── Alerts ── */
+.alert{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;border-radius:12px;padding:12px 16px;margin:12px 0;border:1px solid transparent}
+.alert::before{font-weight:900;font-size:17px;line-height:1.6;text-align:center}
+.alert > *{grid-column:2;margin:0}
+.alert > b:first-child,.alert > strong:first-child{display:block}
+.alert.critical{background:var(--rose-soft);border-color:var(--rose)} .alert.critical::before{content:"✕";color:var(--rose)}
+.alert.warn{background:var(--orange-soft);border-color:var(--orange)} .alert.warn::before{content:"⚠";color:var(--orange)}
+.alert.info{background:var(--sky-soft);border-color:var(--sky)} .alert.info::before{content:"ℹ";color:var(--sky)}
+.alert.ok{background:var(--green-soft);border-color:var(--green)} .alert.ok::before{content:"✓";color:var(--green)}
+.alert::before{grid-row:1 / span 9;grid-column:1}
+
+/* ── Badges（七種固定詞彙） ── */
+.b{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:999px;white-space:nowrap;line-height:1.7;vertical-align:1px;border:1px solid transparent}
+.b::before{font-weight:900}
+.b.ok{background:var(--green-soft);color:var(--green)} .b.ok::before{content:"✓"}
+.b.pending{background:var(--orange-soft);color:var(--orange)} .b.pending::before{content:"⚠"}
+.b.fail{background:var(--rose-soft);color:var(--rose)} .b.fail::before{content:"✕"}
+.b.unknown{background:var(--gray-soft);color:var(--gray)} .b.unknown::before{content:"?"}
+.b.supplier{background:var(--gold-soft);color:var(--gold)} .b.supplier::before{content:"⏳"}
+.b.infer{background:var(--violet-soft);color:var(--violet)} .b.infer::before{content:"◆"}
+.b.expiring{background:transparent;color:var(--rose);border-color:var(--rose)} .b.expiring::before{content:"⏱"}
+/* ── 股價漲跌（台股慣例：紅漲綠跌，底色＋文字） ── */
+.up,.down,.flat{display:inline-block;padding:0 7px;border-radius:6px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.6;white-space:nowrap}
+.up{background:var(--up-soft);color:var(--up)}
+.down{background:var(--down-soft);color:var(--down)}
+.flat{background:var(--gray-soft);color:var(--gray)}
+.kpi.up,.kpi.down{background:var(--card);color:var(--ink);padding:14px 16px;border-radius:var(--radius);display:flex;font-weight:400;white-space:normal;line-height:1.75}
+.kpi.up .v{color:var(--up)} .kpi.down .v{color:var(--down)}
+.tag{display:inline-block;font-size:12px;padding:0 9px;border-radius:999px;background:var(--gray-soft);color:var(--mute);margin:0 4px 2px 0;line-height:1.8}
+
+/* ── Fact vs inference ── */
+.fi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0}
+.fi > div{border-radius:var(--radius);padding:14px 18px;border:1px solid var(--line)}
+.fi .fact{background:var(--card);border-top:4px solid var(--green)}
+.fi .fact::before{content:"✓ 查到的事實";display:block;font-weight:800;font-size:13px;color:var(--green);margin-bottom:4px}
+.fi .infer{background:var(--violet-soft);border-top:4px solid var(--violet)}
+.fi .infer::before{content:"◆ 我的推論";display:block;font-weight:800;font-size:13px;color:var(--violet);margin-bottom:4px}
+
+/* ── Tables ── */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:12px 0;max-height:75vh}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{position:sticky;top:0;background:var(--gray-soft);color:var(--ink);font-weight:700;font-size:13.5px;z-index:1;white-space:nowrap}
+tbody tr:nth-child(even){background:var(--zebra)}
+tbody tr:hover{background:var(--gold-soft)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.better{background:var(--green-soft);font-weight:700} td.worse{background:var(--rose-soft)} td.same{color:var(--mute)}
+tr.flag td:first-child{box-shadow:inset 4px 0 var(--rose)}
+table.sortable thead th{cursor:pointer;user-select:none}
+table.sortable thead th::after{content:" ↕";color:var(--mute);font-size:11px}
+table.sortable thead th[aria-sort="ascending"]::after{content:" ▲";color:var(--gold)}
+table.sortable thead th[aria-sort="descending"]::after{content:" ▼";color:var(--gold)}
+.filter-box{display:flex;align-items:center;gap:10px;margin:14px 0 -4px;flex-wrap:wrap}
+.filter-box input{flex:1;max-width:320px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:14px}
+.filter-box .cnt{font-size:12.5px;color:var(--mute)}
+dl.spec{display:grid;grid-template-columns:minmax(110px,200px) 1fr;margin:12px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+dl.spec dt,dl.spec dd{margin:0;padding:8px 14px;border-bottom:1px solid var(--line)}
+dl.spec dt{background:var(--gray-soft);font-weight:700;font-size:14px}
+
+/* ── Collapsible ── */
+details.more{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:12px 0}
+details.more > summary{cursor:pointer;padding:10px 16px;font-weight:700;list-style:none}
+details.more > summary::before{content:"＋ ";color:var(--gold)}
+details.more[open] > summary::before{content:"－ "}
+details.more > :not(summary){padding:0 16px}
+details.more[open]{padding-bottom:10px}
+
+/* ── Charts / diagrams ── */
+.bar-row{display:grid;grid-template-columns:minmax(110px,220px) 1fr 70px;gap:10px;align-items:center;margin:8px 0}
+.bar-row .lbl{font-size:14px}
+.bar{height:18px;background:var(--gray-soft);border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:999px;background:var(--gold)}
+.bar-row .val{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.timeline{list-style:none;margin:12px 0;padding:0}
+.timeline li{position:relative;padding:0 0 16px 26px;border-left:2px solid var(--line);margin:0 0 0 8px}
+.timeline li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--c,var(--gold));border:2px solid var(--card)}
+.timeline .d{font-weight:700;font-size:13px;color:var(--mute);display:block}
+svg.dg{width:100%;height:auto;display:block;margin:8px auto;max-width:900px}
+svg.dg text{fill:var(--ink);font-family:inherit;font-size:14px}
+svg.dg .t-mute{fill:var(--mute);font-size:12px}
+svg.dg .t-b{font-weight:700}
+svg.dg .node{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+svg.dg .edge{stroke:var(--mute);stroke-width:1.6;fill:none}
+svg.dg .arrow{fill:var(--mute)}
+svg.dg .f-gold{fill:var(--gold-soft);stroke:var(--gold);stroke-width:1.5}
+svg.dg .f-green{fill:var(--green-soft);stroke:var(--green);stroke-width:1.5}
+svg.dg .f-rose{fill:var(--rose-soft);stroke:var(--rose);stroke-width:1.5}
+svg.dg .f-orange{fill:var(--orange-soft);stroke:var(--orange);stroke-width:1.5}
+svg.dg .f-violet{fill:var(--violet-soft);stroke:var(--violet);stroke-width:1.5}
+svg.dg .f-sky{fill:var(--sky-soft);stroke:var(--sky);stroke-width:1.5}
+svg.dg .f-teal{fill:var(--teal-soft);stroke:var(--teal);stroke-width:1.5}
+svg.dg .f-gray{fill:var(--gray-soft);stroke:var(--gray);stroke-width:1.5}
+svg.dg .s-gold{fill:var(--gold)} svg.dg .s-green{fill:var(--green)} svg.dg .s-rose{fill:var(--rose)} svg.dg .s-orange{fill:var(--orange)} svg.dg .s-violet{fill:var(--violet)} svg.dg .s-sky{fill:var(--sky)} svg.dg .s-teal{fill:var(--teal)} svg.dg .s-gray{fill:var(--gray)}
+figure{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+figure img{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:8px}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-top:6px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* ── Copy ── */
+.copy{position:relative}
+span.copy,code.copy{padding-right:4px}
+.copy-btn{font-size:11.5px;font-weight:700;padding:1px 8px;margin-left:6px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer;vertical-align:1px;line-height:1.6}
+.copy-btn:hover{color:var(--gold);border-color:var(--gold)}
+.copy-btn.done{color:var(--green);border-color:var(--green)}
+pre.copy .copy-btn,div.copy > .copy-btn{position:absolute;top:8px;right:8px;margin:0}
+
+/* ── Sources ── */
+ol.sources{padding-left:0;list-style:none;counter-reset:src}
+ol.sources > li{counter-increment:src;position:relative;padding:12px 16px 12px 52px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+ol.sources > li::before{content:counter(src);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--gold-soft);color:var(--gold);font-weight:800;font-size:13px;display:grid;place-items:center}
+ol.sources .date{font-size:12.5px;color:var(--mute);margin-left:6px;white-space:nowrap}
+ol.sources .why{font-size:13.5px;color:var(--mute);margin:2px 0 0}
+ol.sources a{word-break:break-all}
+a.cite{font-size:11px;font-weight:800;vertical-align:super;text-decoration:none;background:var(--gold-soft);color:var(--gold);border-radius:6px;padding:0 4px;margin-left:1px;line-height:1}
+footer.rt-foot{margin-top:56px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+
+/* ── Responsive ── */
+@media (max-width:900px){
+  .app{display:block}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(84vw,300px);transform:translateX(-102%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.2)}
+  .sidebar.open{transform:none}
+  .scrim.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:19}
+  .menu-btn{display:inline-grid}
+  .topbar{padding:10px 16px}
+  .content{padding:20px 16px 88px}
+  .bar-row{grid-template-columns:minmax(90px,130px) 1fr 56px}
+  dl.spec{grid-template-columns:1fr} dl.spec dt{border-bottom:0}
+}
+
+/* ── Print ── */
+@media print{
+  :root{--bg:#fff;--card:#fff;--shadow:none}
+  .sidebar,.actions,.menu-btn,.to-top,.copy-btn,.filter-box,.scrim{display:none!important}
+  .app{display:block} .topbar{position:static;border:0;padding:0 0 12px}
+  .content{max-width:none;padding:0}
+  html.js section.page{display:block!important;animation:none}
+  section.page + section.page{break-before:page}
+  .tablewrap{max-height:none;overflow:visible}
+  thead th{position:static}
+  .card,.key,.kpi,figure,.alert,tr{break-inside:avoid}
+  a{color:inherit}
+}
+</style>
+<script>
+(function(){
+'use strict';
+var root=document.documentElement;
+root.classList.add('js');
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+var saved=store('rt-theme'); if(saved==='dark'||saved==='light') root.setAttribute('data-theme',saved);
+function el(tag,attrs,text){var e=document.createElement(tag);if(attrs)for(var k in attrs){if(k==='class')e.className=attrs[k];else e.setAttribute(k,attrs[k]);}if(text!=null)e.textContent=text;return e;}
+function $$(sel,ctx){return Array.prototype.slice.call((ctx||document).querySelectorAll(sel));}
+
+document.addEventListener('DOMContentLoaded',function(){
+  var pages=$$('section.page'); if(!pages.length) return;
+  var side=document.getElementById('sidebar')||document.querySelector('.sidebar');
+  var tb=document.querySelector('.topbar');
+  var h1=tb&&tb.querySelector('h1');
+
+  /* Sidebar */
+  var brand=el('div',{'class':'brand'}); brand.appendChild(el('b',null,h1?h1.textContent:document.title)); side.appendChild(brand);
+  var sbox=el('div',{'class':'side-search'});
+  var q=el('input',{type:'search',placeholder:'搜尋全部分頁…','aria-label':'搜尋全部分頁'});
+  var res=el('div',{'class':'search-results','aria-live':'polite'});
+  sbox.appendChild(q); sbox.appendChild(res); side.appendChild(sbox);
+  var nav=el('nav',{'class':'nav','aria-label':'分頁'}); side.appendChild(nav);
+  var lastGroup=null, groupBox=null;
+  pages.forEach(function(p){
+    var g=p.getAttribute('data-group')||'', target=nav;
+    if(g){ if(g!==lastGroup){ groupBox=el('details',{'class':'nav-group',open:''}); groupBox.appendChild(el('summary',null,g)); nav.appendChild(groupBox);} target=groupBox; }
+    lastGroup=g;
+    var a=el('a',{href:'#'+p.id,'data-page':p.id});
+    a.appendChild(el('span',{'class':'ic','aria-hidden':'true'},p.getAttribute('data-icon')||'•'));
+    a.appendChild(el('span',{'class':'tx'},p.getAttribute('data-nav')||p.id));
+    if(p.getAttribute('data-badge')) a.appendChild(el('span',{'class':'nb'},p.getAttribute('data-badge')));
+    target.appendChild(a);
+  });
+
+  /* Topbar buttons */
+  var menu=el('button',{'class':'icon-btn menu-btn',type:'button','aria-label':'開啟選單'},'☰');
+  if(tb) tb.insertBefore(menu,tb.firstChild);
+  var acts=el('div',{'class':'actions'});
+  var themeBtn=el('button',{'class':'icon-btn',type:'button','aria-label':'切換深色／淺色',title:'深色／淺色'},'◐');
+  var printBtn=el('button',{'class':'icon-btn',type:'button','aria-label':'列印或存成 PDF',title:'列印／存 PDF'},'⎙');
+  acts.appendChild(themeBtn); acts.appendChild(printBtn); if(tb) tb.appendChild(acts);
+  var scrim=el('div',{'class':'scrim'}); document.body.appendChild(scrim);
+  var toTop=el('button',{'class':'to-top',type:'button','aria-label':'回到頂端'},'↑'); document.body.appendChild(toTop);
+
+  function drawer(open){side.classList.toggle('open',open);scrim.classList.toggle('show',open);}
+  menu.addEventListener('click',function(){drawer(!side.classList.contains('open'));});
+  scrim.addEventListener('click',function(){drawer(false);});
+  themeBtn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark'; root.setAttribute('data-theme',next); store('rt-theme',next);
+  });
+  printBtn.addEventListener('click',function(){window.print();});
+  window.addEventListener('scroll',function(){toTop.classList.toggle('show',window.scrollY>500);},{passive:true});
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  /* Page navigation (#hash) */
+  function show(id,focusEl){
+    var t=id&&document.getElementById(id), page=t&&(t.matches('section.page')?t:t.closest('section.page'));
+    if(!page) page=pages[0];
+    pages.forEach(function(p){p.classList.toggle('active',p===page);});
+    $$('a[data-page]',nav).forEach(function(a){ if(a.getAttribute('data-page')===page.id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    drawer(false);
+    var target=focusEl||(t&&t!==page?t:null);
+    if(target){ var d=target.closest('details'); while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details');} requestAnimationFrame(function(){target.scrollIntoView({block:'center'});}); }
+    else window.scrollTo(0,0);
+  }
+  function fromHash(){var id=''; try{id=decodeURIComponent(location.hash.slice(1));}catch(e){} show(id);}
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+
+  /* Search + highlight */
+  function clearMarks(){ $$('mark.hl').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();}); }
+  function search(term){
+    clearMarks(); res.textContent='';
+    term=term.trim(); if(!term) return;
+    var lower=term.toLowerCase(), hits=[];
+    pages.forEach(function(p){
+      var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+        var par=n.parentNode; if(!n.nodeValue.trim()||!par||par.closest('script,style,svg,button,.copy-btn')) return NodeFilter.FILTER_REJECT;
+        return n.nodeValue.toLowerCase().indexOf(lower)>-1?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+      var nodes=[],c=0; while(w.nextNode()) nodes.push(w.currentNode);
+      nodes.forEach(function(n){
+        var s=n.nodeValue, ls=s.toLowerCase(), i=ls.indexOf(lower), last=0, f=document.createDocumentFragment();
+        while(i>-1){ f.appendChild(document.createTextNode(s.slice(last,i))); var m=el('mark',{'class':'hl'},s.slice(i,i+term.length)); f.appendChild(m); c++; last=i+term.length; i=ls.indexOf(lower,last); }
+        f.appendChild(document.createTextNode(s.slice(last))); n.parentNode.replaceChild(f,n);
+      });
+      if(c) hits.push([p,c]);
+    });
+    if(!hits.length){ res.appendChild(el('div',{'class':'none'},'查不到「'+term+'」')); return; }
+    hits.forEach(function(h){
+      var a=el('a',{href:'#'+h[0].id});
+      a.appendChild(el('span',{'class':'tx'},h[0].getAttribute('data-nav')||h[0].id));
+      a.appendChild(el('span',{'class':'nb'},String(h[1])));
+      a.addEventListener('click',function(e){ e.preventDefault(); history.replaceState(null,'','#'+h[0].id); show(h[0].id,h[0].querySelector('mark.hl')); });
+      res.appendChild(a);
+    });
+  }
+  var timer; q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){search(q.value);},160);});
+  q.addEventListener('keydown',function(e){ if(e.key==='Escape'){q.value='';search('');} if(e.key==='Enter'){var a=res.querySelector('a'); if(a) a.click();} });
+  document.addEventListener('keydown',function(e){ if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();drawer(true);q.focus();} });
+
+  /* Copy buttons */
+  function copyText(txt,btn){
+    function done(){btn.textContent='✓ 已複製';btn.classList.add('done');setTimeout(function(){btn.textContent='複製';btn.classList.remove('done');},1500);}
+    function fallback(){var t=el('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(t);}
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done,fallback); else fallback();
+  }
+  $$('.copy').forEach(function(n){
+    var b=el('button',{'class':'copy-btn',type:'button','aria-label':'複製內容'},'複製');
+    b.addEventListener('click',function(e){ e.preventDefault(); var c=n.cloneNode(true); $$('.copy-btn',c).forEach(function(x){x.remove();}); copyText(n.getAttribute('data-copy')||c.textContent.trim(),b); });
+    n.appendChild(b);
+  });
+
+  /* Tables: wrap, sort, filter */
+  $$('.content table').forEach(function(t){
+    if(!t.parentElement.classList.contains('tablewrap')){ var w=el('div',{'class':'tablewrap'}); t.parentNode.insertBefore(w,t); w.appendChild(t); }
+  });
+  function cellVal(row,i){ var c=row.cells[i]; if(!c) return ''; return c.getAttribute('data-sort')||c.textContent.trim(); }
+  function asNum(s){ var m=s.replace(/[,\s]/g,'').match(/^[-+]?\d*\.?\d+(e[-+]?\d+)?/i); return m&&/^[-+]?[\d,.\s]/.test(s)&&!/^\d{4}[-/.]\d{1,2}/.test(s)?parseFloat(m[0]):null; }
+  $$('table.sortable').forEach(function(t){
+    var heads=$$('thead th',t);
+    heads.forEach(function(th,i){
+      th.setAttribute('tabindex','0');
+      function sort(){
+        var dir=th.getAttribute('aria-sort')==='ascending'?-1:1;
+        heads.forEach(function(h){h.removeAttribute('aria-sort');});
+        th.setAttribute('aria-sort',dir===1?'ascending':'descending');
+        var body=t.tBodies[0], rows=Array.prototype.slice.call(body.rows);
+        rows.sort(function(a,b){ var x=cellVal(a,i), y=cellVal(b,i), nx=asNum(x), ny=asNum(y);
+          if(nx!==null&&ny!==null) return (nx-ny)*dir; return x.localeCompare(y,'zh-Hant',{numeric:true})*dir; });
+        rows.forEach(function(r){body.appendChild(r);});
+      }
+      th.addEventListener('click',sort);
+      th.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sort();}});
+    });
+  });
+  $$('table.filterable').forEach(function(t){
+    var box=el('div',{'class':'filter-box'}), inp=el('input',{type:'search',placeholder:'篩選此表…','aria-label':'篩選表格'}), cnt=el('span',{'class':'cnt'});
+    box.appendChild(inp); box.appendChild(cnt);
+    var wrap=t.closest('.tablewrap')||t; wrap.parentNode.insertBefore(box,wrap);
+    var rows=Array.prototype.slice.call(t.tBodies[0].rows);
+    function upd(){ var v=inp.value.trim().toLowerCase(), n=0; rows.forEach(function(r){ var ok=!v||r.textContent.toLowerCase().indexOf(v)>-1; r.style.display=ok?'':'none'; if(ok) n++; }); cnt.textContent='顯示 '+n+' / '+rows.length+' 列'; }
+    inp.addEventListener('input',upd); upd();
+  });
+
+  /* Print: expand collapsed sections */
+  var closed=[];
+  window.addEventListener('beforeprint',function(){ closed=$$('details:not([open])'); closed.forEach(function(d){d.open=true;}); });
+  window.addEventListener('afterprint',function(){ closed.forEach(function(d){d.open=false;}); });
+});
+})();
+</script>
+<!-- RT:CORE v1 END -->
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main>
+    <header class="topbar">
+      <div class="tb-text">
+        <h1>農業業界科專：我們的機會在哪裡</h1>
+        <p class="sub">農業部的研發補助補什麼、我們對不對得上、什麼時候送｜（v0.1_2026-12-30 claude draft）</p>
+      </div>
+      <div class="chips">
+        <span class="chip">更新 2026-12-30</span>
+      </div>
+    </header>
+    <div class="content">
+
+      <section class="page" id="overview" data-nav="一頁看懂" data-icon="★">
+<h2 class="page-title">一頁看懂</h2>
+<p class="lead">農業部的「農業業界科專」比經濟部 CITD 更適合我們：金額大七倍、時間長三倍，而且它公告的題目裡直接寫了「菇類」和「保健成分功效實證」。我們從來沒申請過，正好是它鼓勵的對象。</p>
+<div class="kpis">
+<div class="kpi gold"><span class="v">1,500<small>萬</small></span><span class="l">全程補助上限</span><span class="n">500 萬／年 × 最長 3 年</span></div>
+<div class="kpi"><span class="v">200<small>萬</small></span><span class="l">CITD 單案上限</span><span class="n">執行期只有 11 個月</span></div>
+<div class="kpi good"><span class="v">50<small>%</small></span><span class="l">政府補助比率上限</span><span class="n">其餘由公司自籌</span></div>
+<div class="kpi good"><span class="v">30<small>萬</small></span><span class="l">小案「先期研究」</span><span class="n">隨到隨受理，不必等截止日</span></div>
+<div class="kpi good"><span class="v">2</span><span class="l">蟲草同型前例</span><span class="n">別家公司已拿過</span></div>
+</div>
+<div class="grid">
+<div class="key good"><h3>題目對得上</h3><p>它的政策優先題目第四項，徵求重點寫了「針對肉類與<b>菇類</b>」「<b>機能保健素材</b>」「保健成分之<b>功效實證</b>」「建立農產素材高值化技術平臺（萃取、純化、<b>發酵</b>或轉化），進一步開發保健食品原型」<a class="cite" href="#src-2">2</a>。蟲草是菇蕈類，我們做的就是固態發酵培養。</p></div>
+<div class="key good"><h3>功效測試可以當主角</h3><p>在 CITD，補助標的是「新產品」，功效驗證只能當子項目<a class="cite" href="#src-5">5</a>。在這裡，功效實證被寫進徵求重點<a class="cite" href="#src-2">2</a>。這是兩個計畫最大的差別。</p></div>
+<div class="key good"><h3>別人已經走過這條路</h3><p>光晟生技 2017 年用「蛹蟲草培育基質結合紅豆」拿過補助，佳展生技同年用「北蟲草菌絲體功能性評估」拿過<a class="cite" href="#src-3">3</a>。蟲草屬於農業部管轄，沒有爭議。</p></div>
+<div class="key risk"><h3>要先決定題目</h3><p>研究開發是三年期的計畫，中途改方向要報備核定。另外委外試驗的費用不能超過總經費四成，超過直接退件<a class="cite" href="#src-1">1</a>。這兩件事會決定計畫怎麼設計。</p></div>
+</div>
+<figure>
+<svg class="dg" viewBox="0 0 760 250" role="img" aria-label="兩個補助比較：經濟部CITD單案200萬執行11個月，農業部農業業界科專每年500萬最長3年全程1500萬">
+<rect class="f-sky" x="10" y="15" width="355" height="220" rx="12"/>
+<text x="187" y="52" text-anchor="middle" class="t-b">經濟部 CITD</text>
+<text x="187" y="92" text-anchor="middle">補助上限：單案 200 萬</text>
+<text x="187" y="124" text-anchor="middle">執行期：11 個月</text>
+<text x="187" y="156" text-anchor="middle">要的是「新產品」</text>
+<text x="187" y="188" text-anchor="middle" class="t-mute">功效驗證只能當子項目</text>
+<text x="187" y="220" text-anchor="middle" class="t-mute">委外上限：六成</text>
+<rect class="f-green" x="395" y="15" width="355" height="220" rx="12"/>
+<text x="572" y="52" text-anchor="middle" class="t-b">農業部 農業業界科專</text>
+<text x="572" y="92" text-anchor="middle">補助上限：500 萬／年</text>
+<text x="572" y="124" text-anchor="middle">執行期：最長 3 年</text>
+<text x="572" y="156" text-anchor="middle">要的是「農業素材高值化」</text>
+<text x="572" y="188" text-anchor="middle" class="t-mute">功效實證寫在徵求重點裡</text>
+<text x="572" y="220" text-anchor="middle" class="t-mute">委外上限：四成</text>
+</svg>
+<figcaption>圖 1．兩個補助的性格不同（農業部申請作業手冊 115 年 4 月版、CITD 116 年度申請須知，2026-12-30 讀取）<a class="cite" href="#src-1">1</a><a class="cite" href="#src-5">5</a></figcaption>
+</figure>
+<div class="alert warn"><b>兩個還沒定的時間</b><p>下一輪（117 年度，2028 執行）的公告與截止日還沒出來，推估 2027 年 4–5 月公告。小案「先期研究」現在還收不收，官網查不到，要打電話問。<span class="b unknown">查不到</span></p></div>
+</section>
+
+<section class="page" id="what" data-nav="這個補助在補什麼" data-icon="◎">
+<h2 class="page-title">這個補助在補什麼</h2>
+<p class="lead">農業部每年公告四個「政策優先題目」。其中三個跟我們無關，第四個整段都在講我們在做的事。</p>
+<figure>
+<svg class="dg" viewBox="0 0 760 170" role="img" aria-label="四個政策優先題目：抗逆境技術、電動化農業機械、農業循環用品皆不相關，國產農業素材加工與加值利用相關">
+<rect class="f-gray" x="10" y="20" width="175" height="130" rx="12"/>
+<text x="97" y="60" text-anchor="middle">開發農業</text>
+<text x="97" y="86" text-anchor="middle">抗逆境技術</text>
+<text x="97" y="124" text-anchor="middle" class="t-mute">無關</text>
+<rect class="f-gray" x="200" y="20" width="175" height="130" rx="12"/>
+<text x="287" y="60" text-anchor="middle">開發電動化</text>
+<text x="287" y="86" text-anchor="middle">農業機械</text>
+<text x="287" y="124" text-anchor="middle" class="t-mute">無關</text>
+<rect class="f-gray" x="390" y="20" width="175" height="130" rx="12"/>
+<text x="477" y="60" text-anchor="middle">開發農業</text>
+<text x="477" y="86" text-anchor="middle">循環用品</text>
+<text x="477" y="124" text-anchor="middle" class="t-mute">無關</text>
+<rect class="s-green" x="580" y="20" width="170" height="130" rx="12"/>
+<text x="665" y="60" text-anchor="middle" class="t-b">國產農業素材</text>
+<text x="665" y="86" text-anchor="middle" class="t-b">加工與加值利用</text>
+<text x="665" y="124" text-anchor="middle" class="t-b">就是這一個</text>
+</svg>
+<figcaption>圖 2．116 年度的四個政策優先題目（農業業界科專計畫說明暨成果簡介 115 年版，2026-12-30 讀取）<a class="cite" href="#src-2">2</a></figcaption>
+</figure>
+<h2><span class="num">1</span>第四項的徵求重點，原文是這樣寫的</h2>
+<div class="alert ok"><b>公告原文</b><p>為因應國人健康飲食需求提升與高齡化社會發展趨勢，開發符合國人健康需求之農產加工品、<b>機能保健素材</b>及常備加工半成品等，並強化產品之質地、貯存性，以及<b>營養或保健成分之功效實證</b>。包括：（1）針對肉類與<b>菇類</b>，研發質地軟化加工技術或無磷酸鹽質地調控製程⋯（2）<b>建立農產素材高值化技術平臺（如萃取、純化、發酵或轉化等），進一步開發機能性化粧品原料或保健食品原型</b>。（3）應用多元加工技術並建立原料處理標準流程⋯<a class="cite" href="#src-2">2</a></p></div>
+<div class="alert info"><b>對公司的意義</b><p>三個子項都沒有規定原料一定要國產。第一項還直接點名菇類，第二項的「發酵」和「保健食品原型」就是我們的產線在做的事。<span class="b infer">推論</span></p></div>
+</section>
+
+<section class="page" id="fit" data-nav="為什麼適合我們" data-icon="▲">
+<h2 class="page-title">為什麼適合我們</h2>
+<p class="lead">公告要的三件事——菇類、發酵技術平臺、功效實證——我們三件都有。</p>
+<figure>
+<svg class="dg" viewBox="0 0 760 240" role="img" aria-label="公告徵求的三件事對應宏潤的三項能力">
+<defs><marker id="ahA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow" d="M0,0L10,5L0,10z"/></marker></defs>
+<text x="160" y="24" text-anchor="middle" class="t-mute">公告徵求</text>
+<rect class="f-gold" x="10" y="36" width="300" height="52" rx="12"/>
+<text x="160" y="68" text-anchor="middle">針對肉類與菇類</text>
+<rect class="f-gold" x="10" y="100" width="300" height="52" rx="12"/>
+<text x="160" y="132" text-anchor="middle">發酵技術平臺到保健食品原型</text>
+<rect class="f-gold" x="10" y="164" width="300" height="52" rx="12"/>
+<text x="160" y="196" text-anchor="middle">保健成分之功效實證</text>
+<line class="edge" x1="310" y1="62" x2="432" y2="100" marker-end="url(#ahA)"/>
+<line class="edge" x1="310" y1="126" x2="432" y2="126" marker-end="url(#ahA)"/>
+<line class="edge" x1="310" y1="190" x2="432" y2="152" marker-end="url(#ahA)"/>
+<rect class="s-green" x="435" y="36" width="315" height="180" rx="12"/>
+<text x="592" y="74" text-anchor="middle" class="t-b">宏潤手上的東西</text>
+<text x="592" y="110" text-anchor="middle" class="t-b">蟲草是菇蕈類</text>
+<text x="592" y="142" text-anchor="middle" class="t-b">固態發酵培養子實體</text>
+<text x="592" y="174" text-anchor="middle" class="t-b">成分測定與功效試驗</text>
+<text x="592" y="202" text-anchor="middle" class="t-b">已量產、有兩件專利</text>
+</svg>
+<figcaption>圖 3．公告要的，和我們有的</figcaption>
+</figure>
+<h2><span class="num">2</span>兩個補助放在一起比</h2>
+<table class="sortable">
+<thead><tr><th>項目</th><th>農業業界科專</th><th>CITD</th></tr></thead>
+<tbody>
+<tr><td>全程補助上限</td><td class="better">1,500 萬（500 萬／年 × 3 年）</td><td class="worse">200 萬</td></tr>
+<tr><td>執行期</td><td class="better">最長 3 年</td><td class="worse">11 個月</td></tr>
+<tr><td>補助比率</td><td class="same">總經費 50%</td><td class="same">總經費 50%</td></tr>
+<tr><td>功效試驗的位置</td><td class="better">寫在徵求重點裡</td><td class="worse">只能當子項目</td></tr>
+<tr><td>委外費用上限</td><td class="worse">總經費 40%</td><td class="better">總經費 60%</td></tr>
+<tr><td>有沒有小案可先試</td><td class="better">有，先期研究 30 萬</td><td class="worse">沒有</td></tr>
+<tr><td>研發成果智財權</td><td class="better">歸企業所有</td><td class="same">歸企業所有</td></tr>
+</tbody>
+</table>
+<div class="alert info"><b>對公司的意義</b><p>唯一輸給 CITD 的是委外上限。這代表計畫要設計成「公司自己做大部分」：菌種、培養、製程、成分分析、劑型都在廠內，委外只放關鍵的細胞或動物試驗。<span class="b infer">推論</span></p></div>
+</section>
+
+<section class="page" id="cases" data-nav="別人拿過什麼" data-icon="◆">
+<h2 class="page-title">別人拿過什麼</h2>
+<p class="lead">蟲草基質、蟲草功效評估、菇蕈類栽培、機能性素材，四種題目都有人拿過補助。</p>
+<table class="sortable">
+<thead><tr><th>計畫名稱</th><th>公司</th><th class="num">核定年</th><th class="num">總經費</th></tr></thead>
+<tbody>
+<tr><td><b>蛹蟲草培育基質結合紅豆之新型發酵產品開發</b>（先期研究）</td><td>光晟生物科技</td><td class="num">2017</td><td class="num" data-sort="70">70 萬</td></tr>
+<tr><td><b>酪酸菌與北蟲草菌絲體萃取物之功能性評估</b></td><td>佳展生物科技</td><td class="num">2017</td><td class="num" data-sort="96">96.4 萬</td></tr>
+<tr><td>牛樟芝子實體生產與品管標準化之研究</td><td>喬本生醫</td><td class="num">2012</td><td class="num" data-sort="2585">2,584.8 萬</td></tr>
+<tr><td>香菇模組化環控栽培關鍵技術開發</td><td>而東有限公司</td><td class="num">2018</td><td class="num" data-sort="2038">2,038.3 萬</td></tr>
+<tr><td>國產薏仁機能性素材與多元產品開發</td><td>鈺統食品</td><td class="num">2020</td><td class="num" data-sort="1207">1,207.2 萬</td></tr>
+<tr><td>臺灣龍眼花應用於調節代謝及其他機能性產品開發</td><td>捷康生技</td><td class="num">2022</td><td class="num" data-sort="755">754.9 萬</td></tr>
+<tr><td>開發具護肝保健功效之紅薏仁熟飯</td><td>華強實業</td><td class="num">2021</td><td class="num" data-sort="355">355.4 萬</td></tr>
+</tbody>
+</table>
+<p class="t-mute">資料來源：農業部業界科專官網計畫列表，2026-12-30 查詢<a class="cite" href="#src-3">3</a>。總經費是計畫全額，政府補助最多一半。</p>
+<div class="alert info"><b>對公司的意義</b><p>菇蕈類的大案（牛樟芝、香菇）都做到兩千萬以上，天花板不低。光晟那件只有 70 萬，是「先期研究」小案——這條路我們也走得通。<span class="b infer">推論</span></p></div>
+<div class="alert warn"><b>要留意</b><p>光晟生物科技同時是我們在護眼專利上的競爭者。他們 2017 年就做過蛹蟲草基質的題目，送件前值得先查那件計畫有沒有衍生專利。</p></div>
+</section>
+
+<section class="page" id="timing" data-nav="時間怎麼走" data-icon="⏱">
+<h2 class="page-title">時間怎麼走</h2>
+<p class="lead">有兩條路：小案現在隨時能送、2027 年內執行；大案 2027 年 6 月底前送、2028 年開始做三年。</p>
+<figure>
+<svg class="dg" viewBox="0 0 760 270" role="img" aria-label="兩條申請路線的時間安排">
+<defs><marker id="ahB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow" d="M0,0L10,5L0,10z"/></marker></defs>
+<text x="14" y="36" class="t-b">路線 A</text>
+<text x="14" y="58" class="t-mute">先期研究 30 萬</text>
+<rect class="f-gold" x="140" y="20" width="175" height="54" rx="10"/>
+<text x="227" y="43" text-anchor="middle">2027 上半</text>
+<text x="227" y="64" text-anchor="middle">隨時送件</text>
+<line class="edge" x1="315" y1="47" x2="372" y2="47" marker-end="url(#ahB)"/>
+<rect class="f-gold" x="375" y="20" width="175" height="54" rx="10"/>
+<text x="462" y="43" text-anchor="middle">2027 年內</text>
+<text x="462" y="64" text-anchor="middle">執行並結案</text>
+<line class="edge" x1="550" y1="47" x2="607" y2="47" marker-end="url(#ahB)"/>
+<rect class="s-green" x="610" y="20" width="140" height="54" rx="10"/>
+<text x="680" y="43" text-anchor="middle" class="t-b">結案審查</text>
+<text x="680" y="64" text-anchor="middle" class="t-b">可推薦轉大案</text>
+<line class="edge" x1="680" y1="74" x2="680" y2="150" marker-end="url(#ahB)"/>
+<text x="14" y="186" class="t-b">路線 B</text>
+<text x="14" y="208" class="t-mute">研究開發 500 萬／年</text>
+<rect class="f-green" x="140" y="155" width="175" height="54" rx="10"/>
+<text x="227" y="178" text-anchor="middle">2027-06-30 前</text>
+<text x="227" y="199" text-anchor="middle">送件</text>
+<line class="edge" x1="315" y1="182" x2="372" y2="182" marker-end="url(#ahB)"/>
+<rect class="f-green" x="375" y="155" width="175" height="54" rx="10"/>
+<text x="462" y="178" text-anchor="middle">2027 下半</text>
+<text x="462" y="199" text-anchor="middle">三階段審查</text>
+<line class="edge" x1="550" y1="182" x2="607" y2="182" marker-end="url(#ahB)"/>
+<rect class="s-green" x="610" y="155" width="140" height="54" rx="10"/>
+<text x="680" y="178" text-anchor="middle" class="t-b">2028 起</text>
+<text x="680" y="199" text-anchor="middle" class="t-b">執行最多 3 年</text>
+<text x="380" y="250" text-anchor="middle" class="t-mute">小案 8 月底前結案，可循結案審查推薦，直接進大案的技術審查</text>
+</svg>
+<figcaption>圖 4．兩條路線（依 115 年 4 月版手冊與計畫說明簡報推估，117 年度公告未出）<a class="cite" href="#src-1">1</a><a class="cite" href="#src-2">2</a></figcaption>
+</figure>
+<div class="alert warn"><b>截止日每年會變</b><p>114 年度是 7 月 1 日、115 年度是 7 月 31 日、116 年度是 6 月 30 日。不要死記，公告出來要重新確認。<span class="b infer">推論</span></p></div>
+<div class="alert info"><b>對公司的意義</b><p>2027 年中、甚至 2028 年才送，時間都完全來得及，而且兩條路可以接起來走：小案當前哨，大案當主力。<span class="b infer">推論</span></p></div>
+</section>
+
+<section class="page" id="position" data-nav="我們的底子" data-icon="⚖">
+<h2 class="page-title">我們的底子</h2>
+<p class="lead">評分表上「執行業者」和「研發人員」各佔 15%，這兩塊我們拿得到分；弱的是沒進駐農業園區、沒技轉過農業部的成果。</p>
+<h2><span class="num">3</span>站得住的地方</h2>
+<div class="grid">
+<div class="key good"><h3>從沒申請過，是鼓勵對象</h3><p>手冊明文鼓勵中小企業、新創事業，以及「近 3 年未執行本計畫」的申請人<a class="cite" href="#src-1">1</a>。</p></div>
+<div class="key good"><h3>有專利、有產線、有合作</h3><p>兩件已公告的發明專利、已量產的蟲草產品、博士級研發主管，加上醫學中心與生技公司的合作關係。</p></div>
+<div class="key good"><h3>成果智財歸公司</h3><p>研發成果的智慧財產權歸受補助人所有<a class="cite" href="#src-4">4</a>。</p></div>
+</div>
+<h2><span class="num">4</span>要補的地方</h2>
+<table>
+<thead><tr><th>缺什麼</th><th>影響</th><th>能不能補</th></tr></thead>
+<tbody>
+<tr><td>未進駐農業科技園區或創新育成中心</td><td>少一項「優先支持對象」</td><td><span class="b fail">短期難補</span></td></tr>
+<tr><td>未技轉農業部所屬試驗改良場所的成果</td><td>少一項「優先支持對象」</td><td><span class="b pending">有解</span>　農試所、苗栗區農改場、農科院都有蟲草相關成果，可洽技轉</td></tr>
+<tr><td>培養基質是進口原料</td><td>題目名稱寫「國產」</td><td><span class="b pending">可處理</span>　以台灣栽培的蟲草子實體為主體，基質當製程變因</td></tr>
+<tr><td>研發題目還沒拍板</td><td>三年期計畫中途改方向要報備核定</td><td><span class="b pending">待確認</span>　要先有共識</td></tr>
+</tbody>
+</table>
+<h2><span class="num">5</span>三件要先談定的事</h2>
+<div class="alert critical"><b>一、委外費用不能超過四成</b><p>技術移轉與委託研究合計超過總經費 40%，<b>直接不予受理</b><a class="cite" href="#src-1">1</a>。CITD 是 60%，這裡嚴很多。計畫要設計成公司自己做大宗。</p></div>
+<div class="alert critical"><b>二、不能和研發投資抵減併用</b><p>須知把「本補助案件曾依其他法令享有租稅優惠、獎勵或補助」列為不予補助情事<a class="cite" href="#src-1">1</a>。同一個題目只能挑一邊。</p></div>
+<div class="alert warn"><b>三、題目怎麼定</b><p>建議主軸寫成「建立蟲草固態發酵基質高值化技術平臺」，把銀杏、人參、葫蘆巴三條線包在一起，而不是只寫單一基質換料。這樣「主題與目標」（佔 20%）比較站得住。<span class="b infer">推論</span></p></div>
+</section>
+
+<section class="page" id="unknown" data-nav="還不知道的事" data-icon="?">
+<h2 class="page-title">還不知道的事</h2>
+<p class="lead">三件事官網查不到，要打電話或等公告。</p>
+<table>
+<thead><tr><th>問題</th><th>狀態</th><th>怎麼解決</th></tr></thead>
+<tbody>
+<tr class="flag"><td>每年的核准率是多少</td><td><span class="b unknown">查不到</span></td><td>農業部只公布累計完成件數（114 年 5 月 151 件、114 年 9 月 172 件），沒有申請件數，算不出比例<a class="cite" href="#src-6">6</a>。要逐年數據得提政府資訊公開申請</td></tr>
+<tr><td>117 年度（2028 執行）的公告、題目與截止日</td><td><span class="b pending">待確認</span></td><td>推估 2027 年 4–5 月公告</td></tr>
+<tr><td>116 年度「先期研究」現在還收不收</td><td><span class="b unknown">查不到</span></td><td>官網公告事項沒有這則，要打電話問</td></tr>
+</tbody>
+</table>
+<div class="fi">
+<div class="fact"><p>查到的事實：農業業界科專自民國 96 年推動至 114 年 9 月，累計完成 172 件計畫；政府每補助 1 元，平均帶動業者投資 1.55 元、創造 10.47 元產值<a class="cite" href="#src-6">6</a>。</p></div>
+<div class="infer"><p>我的推論：這是累計數字，不是每年核定件數，也不能當成通過率。在沒有分母的情況下，沒辦法估算我們的勝算；能確定的只有「題目對得上、有同型前例、公司資格符合」這三件事。</p></div>
+</div>
+</section>
+
+<section class="page" id="sources" data-nav="來源" data-icon="§">
+<h2 class="page-title">來源</h2>
+<p class="lead">所有事實的出處與資料日期。報告中的數字都以這些官方文件為準。</p>
+<ol class="sources">
+<li id="src-1"><b>農業部農業科技專案計畫服務網</b> — <a href="https://agtech.moa.gov.tw/ReadFile/?p=Download&amp;n=d736d006-7ce1-4a55-b364-00805a921dea.pdf">農業業界科專計畫申請作業手冊（115 年 4 月版）</a><span class="date">2026-12-30 讀取</span>
+<p class="why">支持：補助上限、期程、補助比率、委外 40% 上限、不予補助情事、鼓勵對象、申請資格</p></li>
+<li id="src-2"><b>農業部農業科技專案計畫服務網</b> — <a href="https://agtech.moa.gov.tw/ReadFile/?p=Download&amp;n=64e9dbdb-743a-486c-b0e7-d8a9df14c5e4.pdf">農業業界科專計畫說明暨成果簡介（115 年版）</a><span class="date">2026-12-30 讀取</span>
+<p class="why">支持：116 年度四個政策優先題目與第四項徵求重點原文、兩條路線的時程、審查配分</p></li>
+<li id="src-3"><b>農業部農業科技專案計畫服務網</b> — <a href="https://agtech.moa.gov.tw/Field/plan">業界科專計畫列表</a><span class="date">2026-12-30 查詢</span>
+<p class="why">支持：光晟、佳展、喬本、而東、鈺統、捷康、華強等歷年核定案的名稱、年度與總經費</p></li>
+<li id="src-4"><b>農業部農業科技專案計畫服務網</b> — <a href="https://agtech.moa.gov.tw/Field/page3">業界科專－計畫審查</a><span class="date">2026-12-30 讀取</span>
+<p class="why">支持：審查三階段、技術審查配分、優先支持項目、智財歸企業所有</p></li>
+<li id="src-5"><b>經濟部產業發展署</b> — <a href="https://keid.nat.gov.tw/citdweb/Web/UpWebload/116%E5%B9%B4%E5%BA%A6%E7%AC%AC1%E6%A2%AF%E6%AC%A1CITD%E7%94%B3%E8%AB%8B%E9%A0%88%E7%9F%A5.pdf">116 年度第 1 梯次 CITD 申請須知</a><span class="date">2026-12-30 讀取</span>
+<p class="why">支持：CITD 的補助標的、200 萬上限、11 個月執行期、委外 60% 上限</p></li>
+<li id="src-6"><b>農業部</b> — 公開徵求 115 年度農業業界科專計畫函（農科字第1140052631號，114-05-13，累計 151 件）；<a href="https://www.tfrin.gov.tw/">水產試驗所來函照登</a>（114-09-16，累計 172 件、每 1 元補助創造 10.47 元產值）<span class="date">2026-12-30 查詢</span>
+<p class="why">支持：累計完成件數與效益指標；同時說明沒有逐年核准率可查</p></li>
+</ol>
+<footer class="rt-foot">產出：Claude Code · html-report v1 · 2026-12-30</footer>
+</section>
+
+    </div>
+  </main>
+</div>
+</body>
+</html>
