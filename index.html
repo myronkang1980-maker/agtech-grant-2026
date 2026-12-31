@@ -5,6 +5,159 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="report-template" content="v1">
 <title>農業業界科專：我們的機會在哪裡</title>
+<!-- EDIT-MODE v1 START — 編輯模式（共用區塊），不得修改，hook 會比對 -->
+<style>
+.em-bar{position:fixed;right:20px;bottom:74px;z-index:9990;display:flex;align-items:center;gap:8px;font:700 14px/1.4 "Microsoft JhengHei",system-ui,sans-serif}
+.em-bar button{font:inherit;padding:8px 16px;border-radius:999px;border:1px solid #c98a12;background:#fff;color:#7a5200;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.em-bar button:hover{background:#fdf1d8}
+.em-bar .em-save{background:#8a5a00;color:#fff}
+.em-bar .em-save:hover{background:#6d4700}
+.em-bar [hidden]{display:none}
+.em-msg{padding:6px 12px;border-radius:10px;background:#2a2622;color:#fff;font-weight:400;font-size:13px;max-width:min(60vw,420px)}
+.em-on [contenteditable="true"]{outline:1px dashed #3f72c9;outline-offset:2px;cursor:text;border-radius:3px;min-width:1em}
+.em-on [contenteditable="true"]:hover{background:rgba(63,114,201,.10)}
+.em-on [contenteditable="true"]:focus{outline:2px solid #3f72c9}
+.em-on .em-svg{cursor:pointer;text-decoration:underline dashed}
+@media print{.em-bar{display:none!important}}
+</style>
+<script>
+(function(){
+'use strict';
+/* 頁面剛解析完就留一份原始 HTML；存檔時只把改過的文字寫回這一份，
+   其他腳本產生的按鈕、排序、主題等執行狀態都不會被存進去。 */
+var root=document.documentElement;
+var rootAttrs=Array.prototype.map.call(root.attributes,function(a){return [a.name,a.value];});
+var TEXT=/^(P|LI|TD|TH|H[1-6]|DT|DD|FIGCAPTION|SUMMARY|BLOCKQUOTE|CAPTION)$/;
+var SKIP='script,style,template,noscript,button,input,select,textarea,canvas,iframe,video,audio,[data-noedit]';
+var HARD='script,style,template,button,input,select,textarea,canvas,iframe,video,audio,table,details,[data-noedit]';
+var BLOCK='p,li,div,section,article,h1,h2,h3,h4,h5,h6,ul,ol,dl,blockquote,figure';
+var live=[],base=[],baseRoot=null,dirty=new Set(),editing=false,unsaved=false,handle=null,opened=[],bar,editBtn,saveBtn,msg,timer;
+
+function collect(body){
+  var out=[];
+  (function walk(e){
+    if(e.matches(SKIP)) return;
+    if(e.namespaceURI!=='http://www.w3.org/1999/xhtml'){
+      e.querySelectorAll('text,tspan').forEach(function(t){ if(!t.children.length&&t.textContent.trim()) out.push(t); });
+      return;
+    }
+    var direct=Array.prototype.some.call(e.childNodes,function(n){return n.nodeType===3&&n.nodeValue.trim();});
+    if(e!==body&&!e.querySelector(HARD)&&(direct||(TEXT.test(e.tagName)&&!e.querySelector(BLOCK)))){
+      out.push(e);
+      e.querySelectorAll('svg').forEach(walk);
+      return;
+    }
+    Array.prototype.forEach.call(e.children,walk);
+  })(body);
+  return out;
+}
+function isSvg(e){return e.namespaceURI!=='http://www.w3.org/1999/xhtml';}
+function init(){
+  if(baseRoot||!document.body) return;
+  baseRoot=document.implementation.createHTMLDocument('').importNode(root,true);
+  live=collect(document.body); base=collect(baseRoot.querySelector('body'));
+  bar=document.createElement('div'); bar.className='em-bar';
+  msg=document.createElement('span'); msg.className='em-msg'; msg.hidden=true; msg.setAttribute('role','status');
+  saveBtn=mk('儲存','em-save',save); saveBtn.hidden=true; saveBtn.title='Ctrl+S';
+  editBtn=mk('✎ 編輯模式','em-edit',function(){setEditing(!editing);});
+  bar.appendChild(msg); bar.appendChild(saveBtn); bar.appendChild(editBtn); document.body.appendChild(bar);
+}
+function mk(t,c,f){var b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;b.addEventListener('click',f);return b;}
+function say(t,ms){clearTimeout(timer);msg.textContent=t;msg.hidden=!t;if(ms)timer=setTimeout(function(){msg.hidden=true;},ms);}
+function setEditing(on){
+  editing=on; root.classList.toggle('em-on',on);
+  live.forEach(function(e){
+    if(isSvg(e)){e.classList.toggle('em-svg',on);if(!on&&!e.getAttribute('class'))e.removeAttribute('class');return;}
+    if(on){e.setAttribute('contenteditable','true');e.spellcheck=false;}else{e.removeAttribute('contenteditable');e.removeAttribute('spellcheck');}
+    e.querySelectorAll('svg,button').forEach(function(x){if(on)x.setAttribute('contenteditable','false');else x.removeAttribute('contenteditable');});
+  });
+  if(on){opened=Array.prototype.slice.call(document.querySelectorAll('details:not([open])'));opened.forEach(function(d){d.open=true;});}
+  else{opened.forEach(function(d){d.open=false;});opened=[];}
+  editBtn.textContent=on?'結束編輯':'✎ 編輯模式';
+  saveBtn.hidden=!on&&!unsaved;
+  if(on) say('點虛線框內的文字直接改，Ctrl+S 儲存',6000);
+  else if(unsaved) say('還有修改沒儲存'); else say('');
+}
+function hit(t){
+  t=t&&(t.nodeType===3?t.parentElement:t); if(!t||!t.closest) return null;
+  var s=t.closest('text,tspan'); if(s&&live.indexOf(s)>-1) return s;
+  var e=t.closest('[contenteditable="true"]'); return e&&live.indexOf(e)>-1?e:null;
+}
+function changed(e){dirty.add(e);unsaved=true;saveBtn.hidden=false;}
+function clean(e){
+  var c=e.cloneNode(true);
+  c.querySelectorAll('button').forEach(function(x){x.remove();});
+  c.querySelectorAll('mark.hl').forEach(function(x){x.replaceWith(document.createTextNode(x.textContent));});
+  c.querySelectorAll('[contenteditable]').forEach(function(x){x.removeAttribute('contenteditable');});
+  c.querySelectorAll('.em-svg').forEach(function(x){x.classList.remove('em-svg');if(!x.getAttribute('class'))x.removeAttribute('class');});
+  c.normalize(); return c.innerHTML;
+}
+function serialize(){
+  live.forEach(function(e,i){ if(dirty.has(e)){ if(isSvg(e)) base[i].textContent=e.textContent; else base[i].innerHTML=clean(e); } });
+  var r=baseRoot.cloneNode(true);
+  while(r.attributes.length) r.removeAttribute(r.attributes[0].name);
+  rootAttrs.forEach(function(a){r.setAttribute(a[0],a[1]);});
+  var out='';
+  Array.prototype.forEach.call(document.childNodes,function(n){
+    if(n.nodeType===8) out+='<!--'+n.nodeValue+'-->\n';
+    else if(n.nodeType===10) out+='<!doctype html>\n';
+    else if(n===root) out+=r.outerHTML+'\n';
+  });
+  return out;
+}
+function fileName(){var f='';try{f=decodeURIComponent(location.pathname.split('/').pop()||'');}catch(e){}return /\.html?$/i.test(f)?f:'index.html';}
+function saved(t){unsaved=false;saveBtn.hidden=!editing;say(t,5000);}
+function download(html){
+  var a=document.createElement('a'),u=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+  a.href=u;a.download=fileName();document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(u);},2000);
+  saved('已送出下載，請到「下載」資料夾取回並覆蓋原檔');
+}
+async function save(){
+  var html=serialize();
+  if(!window.showSaveFilePicker) return download(html);
+  try{
+    if(!handle) handle=await window.showSaveFilePicker({suggestedName:fileName(),types:[{description:'HTML',accept:{'text/html':['.html','.htm']}}]});
+    var w=await handle.createWritable(); await w.write(html); await w.close();
+    saved('已儲存：'+handle.name);
+  }catch(e){ if(e&&e.name==='AbortError') return; handle=null; download(html); }
+}
+function insertPlain(t){
+  t.replace(/\r\n?/g,'\n').replace(/\n+$/,'').split('\n').forEach(function(s,i){
+    if(i) document.execCommand('insertLineBreak'); if(s) document.execCommand('insertText',false,s);
+  });
+}
+window.addEventListener('keydown',function(e){
+  if(!bar) return;
+  if((editing||unsaved)&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();e.stopPropagation();save();return;}
+  if(!editing||!hit(e.target)) return;
+  e.stopPropagation(); /* 不觸發頁面自己的快捷鍵與表頭排序 */
+  if(e.key==='Escape') e.target.blur();
+  else if(e.key===' '&&!e.isComposing&&e.target.tagName==='SUMMARY'){e.preventDefault();document.execCommand('insertText',false,' ');}
+},true);
+window.addEventListener('keyup',function(e){ if(editing&&hit(e.target)){e.stopPropagation(); if(e.key===' '&&e.target.tagName==='SUMMARY') e.preventDefault();} },true);
+window.addEventListener('click',function(e){
+  if(!editing||e.target.closest&&e.target.closest('button')) return;
+  var h=hit(e.target); if(!h) return;
+  e.preventDefault(); e.stopPropagation(); /* 編輯時不跳連結、不排序、不收合 */
+  if(isSvg(h)){var v=window.prompt('修改圖中文字',h.textContent); if(v!==null&&v!==h.textContent){h.textContent=v;changed(h);}}
+},true);
+document.addEventListener('beforeinput',function(e){
+  if(!editing||!hit(e.target)) return;
+  if(e.inputType==='insertParagraph'){e.preventDefault();document.execCommand('insertLineBreak');}
+  else if(e.inputType==='insertFromDrop') e.preventDefault();
+});
+document.addEventListener('paste',function(e){
+  if(!editing||!hit(e.target)) return;
+  e.preventDefault(); insertPlain(e.clipboardData.getData('text/plain'));
+});
+document.addEventListener('input',function(e){var h=editing&&hit(e.target);if(h)changed(h);});
+window.addEventListener('beforeunload',function(e){if(unsaved){e.preventDefault();e.returnValue='';}});
+if(document.readyState==='loading') document.addEventListener('readystatechange',init); else init();
+window.htmlEditor={serialize:serialize,setEditing:setEditing,save:save};
+})();
+</script>
+<!-- EDIT-MODE v1 END -->
 <!-- RT:CORE v1 START — 這一段（CSS＋JS）不得修改，hook 會比對 -->
 <style>
 :root{
@@ -433,10 +586,10 @@ document.addEventListener('DOMContentLoaded',function(){
     <header class="topbar">
       <div class="tb-text">
         <h1>農業業界科專：我們的機會在哪裡</h1>
-        <p class="sub">農業部的研發補助補什麼、我們對不對得上、什麼時候送｜（v0.4_2026-12-30 claude draft）</p>
+        <p class="sub">農業部的研發補助補什麼、我們對不對得上、什麼時候送｜（v0.5_2026-12-31 claude draft）</p>
       </div>
       <div class="chips">
-        <span class="chip">更新 2026-12-30</span>
+        <span class="chip">更新 2026-12-31</span>
       </div>
     </header>
     <div class="content">
@@ -482,7 +635,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <table><thead><tr><th>要決定什麼</th><th>為什麼要先決定</th></tr></thead><tbody>
 <tr><td>要不要以農業業界科專為主要目標</td><td>同一個題目不能再拿其他政府補助</td></tr>
 <tr><td>每年願意自籌多少</td><td>決定能申請多大的補助</td></tr>
-<tr><td>三個例子要不要做、大案選人參蟲草還是基質技術平臺</td><td>三案的錢、時程和風險差很多，見「可申請的例子」</td></tr>
+<tr><td>兩個例子要不要做：葫蘆巴小案、人參蟲草大案</td><td>兩案的錢、時程和風險差很多，見「可申請的例子」</td></tr>
 <tr><td>題目和負責人是誰</td><td>題目決定要先補哪些數據</td></tr>
 <tr><td>成果以後要不要在中國使用</td><td>要經農業部核准，並符合兩岸法規</td></tr>
 </tbody></table>
@@ -520,7 +673,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <section class="page" id="fit" data-nav="為什麼適合我們" data-icon="▲">
 <h2 class="page-title">為什麼適合我們</h2>
-<p class="lead">公告要的三件事——菇類、發酵技術平臺、功效實證——我們都有基礎，但葫蘆巴還沒有功效數據。</p>
+<p class="lead">公告要的三件事——菇類、發酵技術、功效實證——我們都有基礎，但葫蘆巴還沒有功效數據。</p>
 <figure>
 <svg class="dg" viewBox="0 0 760 240" role="img" aria-label="公告徵求的三件事對應宏潤的三項能力">
 <defs><marker id="ahA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow" d="M0,0L10,5L0,10z"/></marker></defs>
@@ -528,7 +681,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <rect class="f-gold" x="10" y="36" width="300" height="52" rx="12"/>
 <text x="160" y="68" text-anchor="middle">針對肉類與菇類</text>
 <rect class="f-gold" x="10" y="100" width="300" height="52" rx="12"/>
-<text x="160" y="132" text-anchor="middle">發酵技術平臺到保健食品原型</text>
+<text x="160" y="132" text-anchor="middle">發酵技術到保健食品原型</text>
 <rect class="f-gold" x="10" y="164" width="300" height="52" rx="12"/>
 <text x="160" y="196" text-anchor="middle">保健成分之功效實證</text>
 <line class="edge" x1="310" y1="62" x2="432" y2="100" marker-end="url(#ahA)"/>
@@ -581,31 +734,25 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <section class="page" id="examples" data-nav="可申請的例子" data-icon="✦">
 <h2 class="page-title">可申請的例子</h2>
-<p class="lead">三個例子：葫蘆巴走小案，大案則有兩種寫法二選一——人參蟲草單一題目，或基質培養技術平臺。大案要求「已完成初步可行性分析且已有明確驗證模式」<a class="cite" href="#src-1">1</a>，所以葫蘆巴目前只適合小案。<span class="b infer">推論</span></p>
+<p class="lead">兩個例子：葫蘆巴走小案，人參蟲草走大案。大案要求「已完成初步可行性分析且已有明確驗證模式」<a class="cite" href="#src-1">1</a>，所以葫蘆巴目前只適合小案。<span class="b infer">推論</span></p>
 
 <figure>
-<svg class="dg" viewBox="0 0 760 320" role="img" aria-label="三個例子：葫蘆巴先期研究30萬為小案；大案二選一，人參蟲草或基質培養技術平臺，各補助1500萬">
+<svg class="dg" viewBox="0 0 760 210" role="img" aria-label="兩個例子：葫蘆巴先期研究補助30萬為小案；人參蟲草補助1500萬為大案">
 <defs><marker id="ahE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow" d="M0,0L10,5L0,10z"/></marker></defs>
 <text x="135" y="28" text-anchor="middle" class="t-mute">小案</text>
-<rect class="f-gold" x="10" y="95" width="250" height="150" rx="12"/>
-<text x="135" y="130" text-anchor="middle" class="t-b">例一　葫蘆巴蟲草</text>
-<text x="135" y="162" text-anchor="middle">先期研究</text>
-<text x="135" y="192" text-anchor="middle">補助 30 萬</text>
-<text x="135" y="222" text-anchor="middle" class="t-mute">總經費 60 萬／3 至 6 個月</text>
-<line class="edge" x1="260" y1="150" x2="372" y2="95" marker-end="url(#ahE)"/>
-<line class="edge" x1="260" y1="190" x2="372" y2="245" marker-end="url(#ahE)"/>
-<text x="316" y="178" text-anchor="middle" class="t-mute">8 月底前結案可推薦</text>
-<text x="565" y="28" text-anchor="middle" class="t-mute">大案（二選一）</text>
-<rect class="f-green" x="375" y="40" width="375" height="115" rx="12"/>
-<text x="562" y="75" text-anchor="middle" class="t-b">例二　人參蟲草</text>
-<text x="562" y="107" text-anchor="middle">補助 1,500 萬／總經費 3,000 萬</text>
-<text x="562" y="135" text-anchor="middle" class="t-mute">單一題目做到產品上市</text>
-<rect class="s-green" x="375" y="190" width="375" height="115" rx="12"/>
-<text x="562" y="225" text-anchor="middle" class="t-b">例三　基質培養技術平臺</text>
-<text x="562" y="257" text-anchor="middle" class="t-b">補助 1,500 萬／總經費 3,000 萬</text>
-<text x="562" y="285" text-anchor="middle" class="t-b">銀杏、人參、葫蘆巴三條線</text>
+<rect class="f-gold" x="10" y="45" width="250" height="150" rx="12"/>
+<text x="135" y="80" text-anchor="middle" class="t-b">例一　葫蘆巴蟲草</text>
+<text x="135" y="112" text-anchor="middle">先期研究</text>
+<text x="135" y="142" text-anchor="middle">補助 30 萬</text>
+<text x="135" y="172" text-anchor="middle" class="t-mute">總經費 60 萬／3 至 6 個月</text>
+<text x="565" y="28" text-anchor="middle" class="t-mute">大案</text>
+<rect class="f-green" x="375" y="45" width="375" height="150" rx="12"/>
+<text x="562" y="80" text-anchor="middle" class="t-b">例二　人參蟲草</text>
+<text x="562" y="112" text-anchor="middle">研究開發</text>
+<text x="562" y="142" text-anchor="middle">補助 1,500 萬</text>
+<text x="562" y="172" text-anchor="middle" class="t-mute">總經費 3,000 萬／3 年</text>
 </svg>
-<figcaption>圖．三個例子與它們的關係（深色框為建議優先；金額依手冊上限試算，工作內容為建議，均未核定）<a class="cite" href="#src-1">1</a></figcaption>
+<figcaption>圖．兩個例子（金額依手冊上限試算，工作內容為建議，均未核定）<a class="cite" href="#src-1">1</a></figcaption>
 </figure>
 
 <h2><span class="num">1</span>例一：葫蘆巴蟲草走小案</h2>
@@ -652,44 +799,9 @@ document.addEventListener('DOMContentLoaded',function(){
 </ol>
 <div class="alert critical"><b>這個例子最大的風險</b><p>委外費用不能超過總經費 40%，三年 3,000 萬裡最多只能編 1,200 萬。如果要委託醫學中心做人體試驗，這個額度可能不夠，人體試驗要怎麼切、放在哪一年，要先和博士談。<span class="b infer">推論</span></p></div>
 
-<h2><span class="num">5</span>例三：基質培養技術平臺</h2>
-<div class="alert info"><b>一句話跟老闆說</b><p>「不要只做一種基質，而是把我們『換基質培養蟲草』的本事做成一套技術平臺——銀杏、人參、葫蘆巴三條線，用同一套製程和規格方法。這正好是公告裡寫的『建立農產素材高值化技術平臺』。三年 3,000 萬，政府補一半 1,500 萬。」</p></div>
-<div class="alert ok"><b>為什麼建議這一個</b><p>公告第四項的徵求重點原文就是「建立農產素材高值化技術平臺（如萃取、純化、<b>發酵</b>或轉化等），進一步開發機能性化粧品原料或<b>保健食品原型</b>」<a class="cite" href="#src-2">2</a>。用它的語彙寫，技術審「主題與目標」（佔 20%）比較站得住。評估時的輔助判斷工具也把這個主軸排在第一（機率 0.96）。<span class="b infer">推論</span></p></div>
-<table>
-<thead><tr><th>科目</th><th class="num">三年合計</th><th class="num">占比</th><th>內容</th></tr></thead>
-<tbody>
-<tr><td>研發人員人事費</td><td class="num">1,180 萬</td><td class="num">39.3%</td><td>須低於總經費 40%<a class="cite" href="#src-1">1</a></td></tr>
-<tr><td>消耗性器材及原材料費</td><td class="num">850 萬</td><td class="num">28.3%</td><td>三條基質線的原料與菌種</td></tr>
-<tr><td>技術引進及委託研究費</td><td class="num">800 萬</td><td class="num">26.7%</td><td>比例二低，功效驗證較精簡</td></tr>
-<tr><td>設備使用費及維護費</td><td class="num">130 萬</td><td class="num">4.3%</td><td>不含購置設備</td></tr>
-<tr><td>國內差旅費</td><td class="num">40 萬</td><td class="num">1.3%</td><td>依計畫合理編列</td></tr>
-<tr><td><b>合計</b></td><td class="num"><b>3,000 萬</b></td><td class="num"><b>100%</b></td><td><b>政府補助 1,500 萬，公司自籌 1,500 萬</b></td></tr>
-</tbody>
-</table>
-<p class="t-mute">金額為依手冊上限所做的試算，不是報價。<span class="b infer">推論</span></p>
-<h2><span class="num">6</span>例三的三年怎麼走</h2>
-<ol class="timeline">
-<li><span class="d">第 1 年</span>三種基質的培養條件標準化，建立菌種庫與製程參數</li>
-<li><span class="d">第 2 年</span>活性成分規格化（HEA、蟲草素、腺苷的定量與批間穩定）、萃取與純化</li>
-<li style="--c:var(--rose)"><span class="d">第 3 年</span>保健食品原型與功效實證，驗證整套平臺可重複套用到新基質</li>
-</ol>
-<div class="alert warn"><b>這個例子的風險</b><p>三條線同時做，人力和經費會分散，可能被質疑每一條都不夠深。要在計畫書裡寫清楚三條線共用哪些製程與方法，而不是三個獨立小計畫併在一起。<span class="b infer">推論</span></p></div>
+<div class="alert warn"><b>要不要做</b><p>兩個例子都還沒有核定，最後請博士和主管決定。</p></div>
 
-<h2><span class="num">7</span>兩個大案怎麼選</h2>
-<table class="sortable">
-<thead><tr><th>比較項目</th><th>例二　人參蟲草</th><th>例三　基質培養技術平臺</th></tr></thead>
-<tbody>
-<tr><td>和公告用語的貼合度</td><td class="worse">要自己轉換說法</td><td class="better">直接用公告的「技術平臺」語彙</td></tr>
-<tr><td>可行性佐證</td><td class="better">已有心肌細胞實驗數據</td><td class="same">各基質的成分數據，深度不一</td></tr>
-<tr><td>和已上市產品的區隔</td><td class="worse">較易被看成既有產品的延伸</td><td class="better">平臺是新的，區隔清楚</td></tr>
-<tr><td>葫蘆巴能不能納入</td><td class="worse">不能</td><td class="better">能，三條線之一</td></tr>
-<tr><td>執行難度</td><td class="better">聚焦單一題目</td><td class="worse">三條線並行，人力吃緊</td></tr>
-<tr><td>委外壓力</td><td class="worse">人體試驗費用高，1,200 萬上限可能不夠</td><td class="better">功效驗證較精簡，壓力小</td></tr>
-</tbody>
-</table>
-<div class="alert warn"><b>我的建議</b><p>以<b>例三</b>為主、把例二的人參蟲草當成平臺底下最成熟的那一條線。這樣既用上已有的細胞數據，又避開「已上市產品不得申請」的問題，葫蘆巴也放得進去。最後仍請博士和副總決定。<span class="b infer">推論</span></p></div>
-
-<h2><span class="num">8</span>公司現成的東西，能用在哪裡</h2>
+<h2><span class="num">5</span>公司現成的東西，能用在哪裡</h2>
 <p>手冊寫明「已開發或生產之技術或產品不予受理」<a class="cite" href="#src-1">1</a>，所以現成的成果<b>不能當成計畫內容</b>，但可以當作我們做得到的證明（技術審「申請人」與「執行業者」的分數）。</p>
 <table>
 <thead><tr><th>現成的</th><th>能當什麼</th><th>不能當什麼</th></tr></thead>
@@ -768,7 +880,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <h2><span class="num">5</span>三件要先談定的事</h2>
 <div class="alert critical"><b>一、委外費用不能超過四成</b><p>技術移轉與委託研究合計超過總經費 40%，<b>直接不予受理</b><a class="cite" href="#src-1">1</a>。CITD 是 60%，這裡嚴很多。計畫要設計成公司自己做大宗。</p></div>
 <div class="alert critical"><b>二、不能和研發投資抵減併用</b><p>須知把「本補助案件曾依其他法令享有租稅優惠、獎勵或補助」列為不予補助情事<a class="cite" href="#src-1">1</a>。同一個題目只能挑一邊。</p></div>
-<div class="alert warn"><b>三、題目怎麼定</b><p>建議主軸寫成「建立蟲草固態發酵基質高值化技術平臺」，把銀杏、人參、葫蘆巴三條線包在一起，而不是只寫單一基質換料。這樣「主題與目標」（佔 20%）比較站得住。<span class="b infer">推論</span></p></div>
+<div class="alert warn"><b>三、題目怎麼定</b><p>三年期計畫中途改方向，要先經農業部同意。送件前請博士和主管先選定題目。</p></div>
 </section>
 
 <section class="page" id="cost" data-nav="公司要付出什麼" data-icon="$">
